@@ -1,19 +1,14 @@
-
-/* Reset some default browser styles */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     color: #333;
     background-color: #f9f9fb;
 }
-
-/* Header */
 header {
     background: linear-gradient(135deg, #4e54c8, #8f94fb);
     color: #fff;
@@ -46,8 +41,6 @@ nav ul li a:hover {
     color: #ffe259;
     transform: scale(1.05);
 }
-
-/* Main content */
 main {
     max-width: 1100px;
     margin: 2rem auto;
@@ -57,8 +50,12 @@ main {
 main h2 {
     font-size: 2rem;
     color: #4e54c8;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
     text-align: center;
+}
+
+section {
+    margin-bottom: 2rem;
 }
 
 article {
@@ -89,8 +86,157 @@ ul li, ol li {
     margin-left: 1.5rem;
     margin-bottom: 0.4rem;
 }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
 
-/* Footer */
+caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: bold;
+    color: #4e54c8;
+    margin-bottom: 0.5rem;
+}
+
+thead {
+    background: #4e54c8;
+    color: #fff;
+}
+
+thead th {
+    padding: 0.8rem;
+    text-align: left;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f3f3f9;
+}
+
+tbody td {
+    padding: 0.8rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+tbody tr:hover {
+    background-color: #e8e8ff;
+}
+form {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+}
+
+fieldset {
+    border: 2px solid #8f94fb;
+    border-radius: 10px;
+    margin-bottom: 1.2rem;
+    padding: 1rem;
+}
+
+legend {
+    color: #4e54c8;
+    font-weight: bold;
+    padding: 0 0.5rem;
+}
+
+label {
+    display: inline-block;
+    width: 180px;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    margin-top: 0.2rem;
+    margin-bottom: 0.8rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #4e54c8;
+    box-shadow: 0 0 5px rgba(78,84,200,0.3);
+    outline: none;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #4e54c8;
+    margin-right: 0.4rem;
+}
+
+input[type="submit"],
+input[type="reset"],
+button {
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+button:hover {
+    background: linear-gradient(135deg, #8f94fb, #4e54c8);
+    transform: translateY(-2px);
+}
+details {
+    background-color: #f7f7ff;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-top: 1rem;
+}
+
+summary {
+    font-weight: 600;
+    color: #4e54c8;
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+}
+
+details p {
+    margin-top: 0.8rem;
+}
+address {
+    font-style: normal;
+    line-height: 1.8;
+}
+
+address a {
+    color: #4e54c8;
+    text-decoration: none;
+}
+
+address a:hover {
+    text-decoration: underline;
+}
 footer {
     background: #4e54c8;
     color: #fff;
@@ -113,8 +259,6 @@ footer nav ul li a {
 footer nav ul li a:hover {
     color: #fff;
 }
-
-/* Responsive */
 @media (max-width: 768px) {
     header {
         flex-direction: column;
@@ -126,4 +270,41 @@ footer nav ul li a:hover {
         gap: 0.8rem;
         margin-top: 0.8rem;
     }
+
+    label {
+        width: 100%;
+        margin-bottom: 0.3rem;
+    }
+
+    input, select, textarea {
+        width: 100%;
+    }
+
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tr {
+        margin-bottom: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.6rem 1rem;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #4e54c8;
+    }
 }
+
